@@ -1,4 +1,3 @@
-
 console.log("Welcome to VoltEdge Electronics!");
 
 // PRODUCT DATA
@@ -6,32 +5,38 @@ const products = [
     {
         name: "HP EliteBook 840 G3",
         category: "Laptops",
-        price: 250000
+        price: 250000,
+        image:"images/LAPTOP.jpg"
     },
     {
         name: "Samsung Galaxy A15",
         category: "Smartphones",
-        price: 185000
+        price: 185000,
+        image:"images/phone.webp"
     },
     {
         name: "Oraimo FreePods",
         category: "Accessories",
-        price: 35000
+        price: 35000,
+        image:"images/airpods.webp"
     },
     {
         name: "Dell Latitude 7490",
         category: "Laptops",
-        price: 320000
+        price: 320000,
+        image:"images/dell laptop.webp"
     },
     {
         name: "Anker Power Bank",
         category: "Accessories",
-        price: 45000
+        price: 45000,
+        image:"images/powerbank.webp"
     },
     {
         name: "iPhone 13",
         category: "Smartphones",
-        price: 650000
+        price: 650000,
+        image:"images/iphone.jpg"
     }
 ];
 
@@ -75,15 +80,32 @@ productCard.innerHTML = `
 
     <h3>${product.name}</h3>
 
-    <p class="price">
-        ₦${product.price.toLocaleString("en-NG")}
-    </p>
+    <p class="price">₦${product.price.toLocaleString("en-NG")}</p>
 
-    <a href="https://wa.me/2348012345678" target="_blank">
-        Enquire Now
-    </a>
+    <button class="view-details-btn" type="button">
+        View Details
+    </button>
+
+    <div class="product-details">
+        <p><strong>Product:</strong> ${product.name}</p>
+        <p><strong>Category:</strong> ${product.category}</p>
+        <p><strong>Price:</strong> ₦${product.price.toLocaleString("en-NG")}</p>
+        <p><strong>Status:</strong> Demo product</p>
+    </div>
 `;
 
+const detailsButton = productCard.querySelector(".view-details-btn");
+const productDetails = productCard.querySelector(".product-details");
+
+detailsButton.addEventListener("click", function() {
+    productDetails.classList.toggle("show");
+
+    if (productDetails.classList.contains("show")) {
+        detailsButton.textContent = "Hide Details";
+    } else {
+        detailsButton.textContent = "View Details";
+    }
+});
 
         productGrid.appendChild(productCard);
     });
